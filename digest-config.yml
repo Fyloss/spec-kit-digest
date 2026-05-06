@@ -1,0 +1,23 @@
+# Digest Extension — Configuration
+# Installed at: .specify/extensions/digest/digest-config.yml
+#
+# Edit this file to customize the Digest extension behaviour.
+
+# ── Languages ────────────────────────────────────────────────────────────────
+# Accepts any valid BCP 47 language code (e.g. en, fr, de, es, pt, ja, zh, ar).
+# One digest file is created per language at every step.
+# If an invalid BCP 47 tag is provided, the extension falls back to 'en'
+# and signals it clearly in the digest header.
+# Default (if field is absent): [en]  — defined in extension.yaml defaults
+languages:
+  - en
+
+# ── Digest Changelog ─────────────────────────────────────────────────────────
+# When enabled, the previous version of a digest is archived before each
+# re-generation. Archives are stored in:
+#   digest/<language>/history/<step>/digest-<step>-<YYYY-MM-DD_HH-MM-SS>.md
+# The current digest file is never deleted — only archives beyond max_history.
+# Default: enabled: true, max_history: 10
+changelog:
+  enabled: true # Set to false to always overwrite without archiving
+  max_history: 10 # Maximum number of archived versions kept per step

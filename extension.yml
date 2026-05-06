@@ -1,0 +1,114 @@
+schema_version: "1.0"
+
+extension:
+  id: "digest"
+  name: "Digest"
+  version: "1.0.0"
+  description: "Auto-generate structured summary documents from SpecKit workflow artifacts to reduce human review time"
+  author: "fyloss"
+  license: "MIT"
+  repository: "https://github.com/fyloss/spec-kit-digest"
+  homepage: "https://github.com/fyloss/spec-kit-digest"
+
+requires:
+  speckit_version: ">=0.8.2"
+
+provides:
+  commands:
+    # ── Manual commands ────────────────────────────────────────────────────────
+    - name: "speckit.digest.all"
+      file: "templates/commands/digest-all.md"
+      description: "Generate or re-generate all available digests for the current feature"
+
+    - name: "speckit.digest.constitution"
+      file: "templates/commands/digest-constitution.md"
+      description: "Generate digest for the constitution step"
+
+    - name: "speckit.digest.specify"
+      file: "templates/commands/digest-specify.md"
+      description: "Generate digest for the specify step"
+
+    - name: "speckit.digest.clarify"
+      file: "templates/commands/digest-clarify.md"
+      description: "Generate digest for the clarify step"
+
+    - name: "speckit.digest.plan"
+      file: "templates/commands/digest-plan.md"
+      description: "Generate digest for the plan step"
+
+    - name: "speckit.digest.tasks"
+      file: "templates/commands/digest-tasks.md"
+      description: "Generate digest for the tasks step"
+
+    - name: "speckit.digest.implement"
+      file: "templates/commands/digest-implement.md"
+      description: "Generate digest for the implement step"
+
+    - name: "speckit.digest.analyze"
+      file: "templates/commands/digest-analyze.md"
+      description: "Generate digest for the analyze step"
+
+    - name: "speckit.digest.history"
+      file: "templates/commands/digest-history.md"
+      description: "Display the version history for a given step (usage: /speckit.digest.history <step>)"
+
+  config:
+    - name: "digest-config.yml"
+      template: "digest-config.yml"
+      description: "Digest extension user configuration (languages, changelog)"
+      required: false
+
+# ── Lifecycle hooks ──────────────────────────────────────────────────────────
+# Each hook calls the corresponding manual command directly.
+hooks:
+  after_constitution:
+    command: "speckit.digest.constitution"
+    optional: true
+    description: "Auto-generate constitution digest after /speckit.constitution"
+
+  after_specify:
+    command: "speckit.digest.specify"
+    optional: false
+    description: "Auto-generate specify digest after /speckit.specify"
+
+  after_clarify:
+    command: "speckit.digest.clarify"
+    optional: false
+    description: "Auto-generate clarify digest after /speckit.clarify"
+
+  after_plan:
+    command: "speckit.digest.plan"
+    optional: false
+    description: "Auto-generate plan digest after /speckit.plan"
+
+  after_tasks:
+    command: "speckit.digest.tasks"
+    optional: false
+    description: "Auto-generate tasks digest after /speckit.tasks"
+
+  after_implement:
+    command: "speckit.digest.implement"
+    optional: true
+    description: "Auto-generate implement digest after /speckit.implement"
+
+  after_analyze:
+    command: "speckit.digest.analyze"
+    optional: false
+    description: "Auto-generate analyze digest after /speckit.analyze"
+
+tags:
+  - "docs"
+  - "summary"
+  - "visibility"
+  - "digest"
+  - "review"
+  - "multilingual"
+  - "hooks"
+  - "changelog"
+
+defaults:
+  languages:
+    - en
+  changelog:
+    enabled: true
+    max_history: 10
